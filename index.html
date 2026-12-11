@@ -93,8 +93,9 @@ async function loadSupabaseStories() {
     
 
   } catch (error) {
-    console.error("READUP database error:", error);
-  }
+  console.error("READUP database error:", error);
+  alert("READUP bağlantı hatası: " + error.message);
+}
 }                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
 let activeLevel="All",currentStory=null;
 function renderFilters(){const levels=["All","A1","A2","B1","B2","C1"];document.getElementById("filters").innerHTML=levels.map(l=>`<button class="filter ${activeLevel===l?"active":""}" onclick="setLevel('${l}')">${l==="All"?"All levels":l}</button>`).join("")}
