@@ -63,8 +63,11 @@ async function loadSupabaseStories() {
     );
 
     if (!response.ok) {
-      throw new Error("Supabase bağlantısı başarısız: " + response.status);
-    }
+  const errorDetails = await response.text();
+  throw new Error(
+    "Supabase " + response.status + ": " + errorDetails
+  );
+}
 
     const data = await response.json();
 
