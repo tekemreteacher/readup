@@ -90,7 +90,7 @@ async function loadSupabaseStories() {
     ];
 
     renderStories();
-    loadSupabaseStories();
+    
 
   } catch (error) {
     console.error("READUP database error:", error);
@@ -106,7 +106,9 @@ function closeModal(){document.getElementById("modal").classList.remove("show")}
 function scrollToLibrary(){document.getElementById("library").scrollIntoView({behavior:"smooth"})}
 function showPremium(){alert("Premium membership will be activated after we connect user accounts and the payment system.")}
 function showAbout(){alert("READUP helps you practise reading through level-based stories, vocabulary and comprehension questions. This is the first website version; accounts and progress tracking are coming in the next development stage.")}
-renderFilters();renderStories();
+renderFilters();
+renderStories();
+loadSupabaseStories();
 </script>
 </body>
 </html>
