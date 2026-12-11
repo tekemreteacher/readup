@@ -37,7 +37,7 @@
 </main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="readerTitle" onclick="if(event.target===this)closeModal()"><div class="reader"><div class="reader-head"><span class="level" id="readerLevel">B1</span><button class="close" onclick="closeModal()">Close ✕</button></div><h2 id="readerTitle">The Last Train</h2><div class="sub" id="readerMeta">B1 · 4 min read</div><div class="story-text" id="readerText"></div><div class="learning"><h4>Key vocabulary</h4><ul id="vocab"></ul></div><div class="learning"><h4>Check your understanding</h4><div id="question"></div><button class="quiz-btn" onclick="checkAnswer()">Check answer</button><div id="feedback" class="notice" aria-live="polite"></div></div><div class="notice">Demo content: your reading progress is not saved yet. Student accounts and progress tracking will be connected in a later step.</div></div></div>
 <script>
-const stories=[
+let stories=[
 {level:"A1",title:"A New Friend",time:"2 min",desc:"A simple story about meeting someone new at the park.",free:true,text:"Emma goes to the park every Saturday. She likes the trees and the small lake. One morning, she sees a boy with a red kite. The kite is in a tree. The boy looks sad. Emma walks to him. “Can I help you?” she asks. Together, they take the kite down. The boy smiles. “Thank you! My name is Leo.” “I’m Emma,” she says. They play with the kite all afternoon. Now Emma has a new friend.",words:[["park","a public place with grass and trees"],["kite","a light object that flies in the wind"],["together","with another person"]],q:"Where does Emma meet Leo?",opts:["At school","At the park","At home"],answer:1},
 {level:"A1",title:"The Missing Key",time:"2 min",desc:"Follow Mia as she looks for an important little object.",free:true,text:"Mia is ready to leave home. She has her bag, her phone and her coat. But she cannot find her key. She looks on the table. It is not there. She looks under the sofa. No key. Then her cat jumps off a chair. Mia sees something shiny under the chair. It is her key! She picks it up and laughs. “Thank you, little detective,” she says to the cat.",words:[["missing","not where it should be"],["shiny","bright because it reflects light"],["detective","a person who looks for answers"]],q:"Where does Mia find the key?",opts:["Under the chair","In her bag","On the table"],answer:0},
 {level:"A2",title:"The Small Bookshop",time:"3 min",desc:"A quiet bookshop gives Daniel an unexpected idea.",free:true,text:"Daniel usually buys books online, but one rainy afternoon he walks into a small bookshop near his office. The owner welcomes him and asks what he enjoys reading. Daniel says he likes adventures but has not read a book for months. The owner recommends a short novel about a sailor who travels around the world. Daniel buys it and starts reading on the bus home. By the time he arrives, he has already finished three chapters. The next weekend, he returns to the shop to find another book.",words:[["owner","a person who has something"],["recommend","to suggest something"],["arrive","to reach a place"]],q:"Why does Daniel return to the bookshop?",opts:["To meet a friend","To find another book","To ask for a job"],answer:1},
@@ -47,6 +47,55 @@ const stories=[
 {level:"B2",title:"The Value of Waiting",time:"5 min",desc:"In a world built around speed, one researcher studies the benefits of patience.",free:false,text:"Modern life encourages people to expect immediate results. Messages arrive in seconds, deliveries can be tracked in real time, and entertainment is available whenever we want it. Yet psychologist Dr Helen Morris argues that constant access to instant rewards may weaken our ability to wait for something worthwhile. In a study involving university students, Morris asked participants to complete a series of challenging tasks. Some were offered a small reward immediately, while others were told they could receive a larger reward after completing an additional stage. The results were not as simple as expected. Students who waited did not always perform better, but they were more likely to describe their decisions as deliberate rather than automatic. Morris suggests that patience is not simply a personality trait. It can be developed by creating small opportunities to pause before acting. Her work does not argue that speed is harmful. Instead, it raises a useful question: are we choosing convenience because it serves us, or because we have forgotten that alternatives exist?",words:[["immediate","happening without delay"],["deliberate","careful and intentional"],["alternative","another possibility or choice"]],q:"What is the main idea of the passage?",opts:["Technology should be avoided","Patience can be practised through deliberate choices","Students always make better decisions when waiting"],answer:1},
 {level:"C1",title:"The Architecture of Memory",time:"7 min",desc:"An essay on how places shape the stories we tell about ourselves.",free:false,text:"We tend to imagine memory as a private archive, a collection of images and impressions stored somewhere within the mind. Yet recollection is rarely independent of the world in which it occurs. A familiar street, the smell of a particular room or the sound of a train approaching can bring back experiences that seemed inaccessible moments earlier. Researchers studying autobiographical memory have increasingly emphasised this relationship between internal experience and external cues. Places do not merely provide a backdrop to our lives; they help organise the narratives through which we understand them. This may explain why returning to a childhood neighbourhood can feel both comforting and disorientating. The physical environment appears recognisable, but the person doing the remembering has changed. The resulting tension exposes an important feature of memory: it is reconstructive rather than perfectly reproductive. Each act of remembering is influenced by present concerns, later knowledge and the meanings we have assigned to events. Consequently, the past we describe is not simply the past as it happened, but a version continually revised from the standpoint of the present.",words:[["recollection","the act of remembering something"],["autobiographical","related to a person's own life"],["reconstructive","involving the rebuilding of something from parts"]],q:"According to the passage, why can a childhood neighbourhood feel disorientating?",opts:["It is always physically different","The person remembering has changed","Memories disappear completely"],answer:1}
 ];
+const SUPABASE_URL = "https://jmbjdtkjjshhmfkhlygr.supabase.co";
+const SUPABASE_KEY = "sb_secret_pgSk-OYB9DUk3bNtg3J2SA_cIF5FAJw";
+
+async function loadSupabaseStories() {
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/stories?select=slug,level,title,summary,content,estimated_minutes,is_free,is_published&is_published=eq.true`,
+      {
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Supabase bağlantısı başarısız: " + response.status);
+    }
+
+    const data = await response.json();
+
+    const databaseStories = data.map(s => ({
+      slug: s.slug,
+      level: s.level,
+      title: s.title,
+      time: (s.estimated_minutes || 2) + " min",
+      desc: s.summary || "",
+      free: s.is_free,
+      text: s.content || "",
+      words: [],
+      q: "What is the title of this story?",
+      opts: [s.title, "The Lost City", "A New Friend"],
+      answer: 0
+    }));
+
+    stories = [
+      ...databaseStories,
+      ...stories.filter(local =>
+        !databaseStories.some(db => db.title === local.title)
+      )
+    ];
+
+    renderStories();
+    loadSupabaseStories();
+
+  } catch (error) {
+    console.error("READUP database error:", error);
+  }
+}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
 let activeLevel="All",currentStory=null;
 function renderFilters(){const levels=["All","A1","A2","B1","B2","C1"];document.getElementById("filters").innerHTML=levels.map(l=>`<button class="filter ${activeLevel===l?"active":""}" onclick="setLevel('${l}')">${l==="All"?"All levels":l}</button>`).join("")}
 function setLevel(l){activeLevel=l;renderFilters();renderStories()}
