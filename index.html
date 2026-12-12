@@ -10,6 +10,75 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.topbar{background:var(--navy);color:white;padding:16px max(22px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:22px;font-weight:850;letter-spacing:1.8px}.brand span{color:#9eabff}.tagline{font-size:11px;color:#aeb8ca;letter-spacing:2px;margin-top:2px}.nav{display:flex;gap:10px;align-items:center}.nav button{border:0;background:transparent;color:#d8deea;padding:9px 12px;border-radius:9px}.nav button:hover{background:#263249}.nav .premium{background:#f3c86c;color:#282113;font-weight:750}.wrap{max-width:1160px;margin:auto;padding:28px 22px 64px}.hero{background:linear-gradient(120deg,#18243a,#293d67 70%,#4659a6);color:white;border-radius:22px;padding:36px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;overflow:hidden;position:relative}.eyebrow{color:#b9c5ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.04;margin:14px 0}.hero p{color:#d2daeb;max-width:560px;line-height:1.65}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.primary,.secondary{border:0;border-radius:10px;padding:12px 17px;font-weight:750}.primary{background:white;color:#1b2944}.secondary{background:#ffffff20;color:white;border:1px solid #ffffff55}.hero-art{display:flex;align-items:center;justify-content:center;font-size:110px;filter:drop-shadow(0 18px 20px #0005)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:15px 17px}.stat strong{font-size:22px;display:block}.stat span{font-size:12px;color:var(--muted)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.filter{border:1px solid var(--line);background:white;color:#475467;padding:9px 14px;border-radius:999px;font-weight:700;font-size:13px}.filter.active{background:var(--navy);color:white;border-color:var(--navy)}.search{width:min(100%,280px);border:1px solid var(--line);background:white;padding:11px 14px;border-radius:10px;outline:none}.search:focus{border-color:var(--blue)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.story{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;min-height:225px;transition:.18s}.story:hover{transform:translateY(-3px);box-shadow:0 12px 28px #18243a12}.story-top{display:flex;justify-content:space-between;align-items:center}.level{font-size:11px;font-weight:850;letter-spacing:.8px;padding:6px 9px;border-radius:7px;background:#edf0ff;color:#4659c7}.lock{font-size:11px;color:#9a6b16;background:#fff5db;padding:6px 9px;border-radius:7px;font-weight:800}.story h3{font-size:19px;margin:18px 0 7px}.story p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 16px}.meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:#7a8497;font-size:12px}.read{border:0;background:#edf0ff;color:#3e50c4;border-radius:8px;padding:9px 12px;font-weight:800}.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:14px}.banner{margin-top:28px;background:#e9edff;border:1px solid #dbe1ff;border-radius:16px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:20px}.banner h3{margin:0 0 6px}.banner p{margin:0;color:#59647b;font-size:13px}.banner button{background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 15px;font-weight:800;white-space:nowrap}.footer{padding:28px 0 0;color:#8b93a4;font-size:12px;text-align:center}.modal{position:fixed;inset:0;background:#0b1220a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.reader{background:white;border-radius:18px;width:min(760px,100%);max-height:90vh;overflow:auto;padding:26px}.reader-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.close{border:0;background:#f0f2f6;border-radius:8px;padding:8px 11px}.reader h2{font-size:29px;margin:18px 0 5px}.reader .sub{color:var(--muted);font-size:13px}.story-text{font-family:Georgia,serif;font-size:18px;line-height:1.85;color:#30394b;margin:24px 0}.learning{background:#f4f6ff;border-radius:12px;padding:16px;margin-top:18px}.learning h4{margin:0 0 10px}.learning li{margin:7px 0;color:#475467}.quiz-btn{margin-top:12px;background:var(--navy);color:white;border:0;border-radius:9px;padding:10px 14px;font-weight:750}.notice{font-size:12px;color:#7a8497;margin-top:16px}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding:27px}.hero-art{display:none}.cards{grid-template-columns:repeat(2,1fr)}.nav button:not(.premium){display:none}.banner{align-items:flex-start;flex-direction:column}}
 @media(max-width:540px){.wrap{padding:18px 14px 42px}.topbar{padding:14px}.brand{font-size:19px}.hero h1{font-size:34px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:18px}.stat span{font-size:10px}.cards{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.search{width:100%}.reader{padding:19px}.story-text{font-size:17px}}
+.vocab-word {
+  color: #4659c7;
+  font-weight: 700;
+  border-bottom: 1px dashed #5267e8;
+  cursor: pointer;
+  background: #edf0ff;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+.vocab-word:hover {
+  background: #dce3ff;
+}
+
+.word-panel {
+  display: none;
+  background: #fff;
+  border: 1px solid #dce2f0;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 15px 0;
+  box-shadow: 0 8px 24px #17203312;
+}
+
+.word-panel.show {
+  display: block;
+}
+
+.word-panel h3 {
+  margin: 0 0 5px;
+  font-size: 23px;
+}
+
+.word-panel .word-pronunciation {
+  color: #5267e8;
+  font-weight: 750;
+  margin-bottom: 10px;
+}
+
+.word-panel p {
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.word-example {
+  background: #f5f7fb;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 9px;
+  font-size: 14px;
+}
+
+.save-word {
+  background: #101827;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.close-word {
+  float: right;
+  border: 0;
+  background: #edf0f5;
+  border-radius: 7px;
+  padding: 6px 10px;
+}
 </style>
 </head>
 <body>
@@ -35,8 +104,159 @@
   <section class="banner"><div><h3>Ready to go beyond the basics?</h3><p>Premium will unlock the complete library, extra practice and learning tools.</p></div><button onclick="showPremium()">Discover Premium</button></section>
   <div class="footer">READUP · English Reading Academy · Learn at your own pace</div>
 </main>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="readerTitle" onclick="if(event.target===this)closeModal()"><div class="reader"><div class="reader-head"><span class="level" id="readerLevel">B1</span><button class="close" onclick="closeModal()">Close ✕</button></div><h2 id="readerTitle">The Last Train</h2><div class="sub" id="readerMeta">B1 · 4 min read</div><div class="story-text" id="readerText"></div><div class="learning"><h4>Key vocabulary</h4><ul id="vocab"></ul></div><div class="learning"><h4>Check your understanding</h4><div id="question"></div><button class="quiz-btn" onclick="checkAnswer()">Check answer</button><div id="feedback" class="notice" aria-live="polite"></div></div><div class="notice">Demo content: your reading progress is not saved yet. Student accounts and progress tracking will be connected in a later step.</div></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="readerTitle" onclick="if(event.target===this)closeModal()"><div class="reader"><div class="reader-head"><span class="level" id="readerLevel">B1</span><button class="close" onclick="closeModal()">Close ✕</button></div><h2 id="readerTitle">The Last Train</h2><div class="sub" id="readerMeta">B1 · 4 min read</div><div class="story-text" id="readerText"><div class="word-panel" id="wordPanel">
+  <button class="close-word" onclick="closeWordPanel()">✕</button>
+  <h3 id="wordTitle"></h3>
+  <div class="word-pronunciation" id="wordPronunciation"></div>
+  <p><strong>Türkçe anlamı:</strong> <span id="wordMeaning"></span></p>
+  <p><strong>Kelime türü:</strong> <span id="wordType"></span></p>
+  <div id="wordExamples"></div>
+  <button class="save-word" id="saveWordButton" onclick="saveVocabularyWord()">
+    + Kelime listeme ekle
+  </button>
+</div></div><div class="learning"><h4>Key vocabulary</h4><ul id="vocab"></ul></div><div class="learning"><h4>Check your understanding</h4><div id="question"></div><button class="quiz-btn" onclick="checkAnswer()">Check answer</button><div id="feedback" class="notice" aria-live="polite"></div></div><div class="notice">Demo content: your reading progress is not saved yet. Student accounts and progress tracking will be connected in a later step.</div></div></div>
 <script>
+  const vocabularyData = {
+  park: {
+    pronunciation: "PARK",
+    meaning: "Park",
+    type: "Noun (İsim)",
+    examples: [
+      ["I walk in the park every day.", "Her gün parkta yürürüm."],
+      ["The children are playing in the park.", "Çocuklar parkta oynuyor."]
+    ]
+  },
+  kite: {
+    pronunciation: "KAYT",
+    meaning: "Uçurtma",
+    type: "Noun (İsim)",
+    examples: [
+      ["My kite is red.", "Benim uçurtmam kırmızı."],
+      ["The boy flies a kite.", "Çocuk uçurtma uçuruyor."]
+    ]
+  },
+  together: {
+    pronunciation: "TUGEDIR",
+    meaning: "Birlikte",
+    type: "Adverb (Zarf)",
+    examples: [
+      ["We study together.", "Birlikte ders çalışırız."],
+      ["They walked home together.", "Birlikte eve yürüdüler."]
+    ]
+  },
+  missing: {
+    pronunciation: "MİSİNG",
+    meaning: "Kayıp, eksik",
+    type: "Adjective (Sıfat)",
+    examples: [
+      ["My phone is missing.", "Telefonum kayıp."],
+      ["I found the missing book.", "Kayıp kitabı buldum."]
+    ]
+  },
+  shiny: {
+    pronunciation: "ŞAYNİ",
+    meaning: "Parlak, ışıldayan",
+    type: "Adjective (Sıfat)",
+    examples: [
+      ["She has shiny shoes.", "Onun parlak ayakkabıları var."],
+      ["The shiny coin is on the table.", "Parlak madeni para masanın üzerinde."]
+    ]
+  },
+  detective: {
+    pronunciation: "DİTEKTİV",
+    meaning: "Dedektif",
+    type: "Noun (İsim)",
+    examples: [
+      ["The detective found the key.", "Dedektif anahtarı buldu."],
+      ["My brother wants to be a detective.", "Erkek kardeşim dedektif olmak istiyor."]
+    ]
+  }
+};
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function renderClickableText(text) {
+  return escapeHTML(text).replace(
+    /\b[\w'-]+\b/g,
+    word => {
+      const key = word.toLowerCase();
+
+      if (!vocabularyData[key]) return word;
+
+      return `<span class="vocab-word"
+        data-word="${key}"
+        role="button"
+        tabindex="0">${word}</span>`;
+    }
+  );
+}
+
+function showWord(word) {
+  const data = vocabularyData[word];
+  if (!data) return;
+
+  document.getElementById("wordTitle").textContent = word;
+  document.getElementById("wordPronunciation").textContent =
+    "Türkçe okunuşu: " + data.pronunciation;
+
+  document.getElementById("wordMeaning").textContent = data.meaning;
+  document.getElementById("wordType").textContent = data.type;
+
+  document.getElementById("wordExamples").innerHTML =
+    data.examples.map((example, index) => `
+      <div class="word-example">
+        <strong>Örnek ${index + 1}:</strong>
+        <p>${escapeHTML(example[0])}</p>
+        <p>${escapeHTML(example[1])}</p>
+      </div>
+    `).join("");
+
+  document.getElementById("wordPanel").classList.add("show");
+
+  const saved = JSON.parse(localStorage.getItem("myVocabulary") || "[]");
+  document.getElementById("saveWordButton").textContent =
+    saved.includes(word) ? "✓ Kelime listemde" : "+ Kelime listeme ekle";
+}
+
+function closeWordPanel() {
+  document.getElementById("wordPanel").classList.remove("show");
+}
+
+function saveVocabularyWord() {
+  const word = document.getElementById("wordTitle").textContent.toLowerCase();
+  const saved = JSON.parse(localStorage.getItem("myVocabulary") || "[]");
+
+  if (!saved.includes(word)) {
+    saved.push(word);
+    localStorage.setItem("myVocabulary", JSON.stringify(saved));
+  }
+
+  document.getElementById("saveWordButton").textContent =
+    "✓ Kelime listemde";
+}
+
+document.getElementById("readerText").addEventListener("click", event => {
+  const word = event.target.closest(".vocab-word");
+  if (word) showWord(word.dataset.word);
+});
+
+document.getElementById("readerText").addEventListener("keydown", event => {
+  if (
+    event.target.classList.contains("vocab-word") &&
+    (event.key === "Enter" || event.key === " ")
+  ) {
+    event.preventDefault();
+    showWord(event.target.dataset.word);
+  }
+});
 let stories=[
 {level:"A1",title:"A New Friend",time:"2 min",desc:"A simple story about meeting someone new at the park.",free:true,text:"Emma goes to the park every Saturday. She likes the trees and the small lake. One morning, she sees a boy with a red kite. The kite is in a tree. The boy looks sad. Emma walks to him. “Can I help you?” she asks. Together, they take the kite down. The boy smiles. “Thank you! My name is Leo.” “I’m Emma,” she says. They play with the kite all afternoon. Now Emma has a new friend.",words:[["park","a public place with grass and trees"],["kite","a light object that flies in the wind"],["together","with another person"]],q:"Where does Emma meet Leo?",opts:["At school","At the park","At home"],answer:1},
 {level:"A1",title:"The Missing Key",time:"2 min",desc:"Follow Mia as she looks for an important little object.",free:true,text:"Mia is ready to leave home. She has her bag, her phone and her coat. But she cannot find her key. She looks on the table. It is not there. She looks under the sofa. No key. Then her cat jumps off a chair. Mia sees something shiny under the chair. It is her key! She picks it up and laughs. “Thank you, little detective,” she says to the cat.",words:[["missing","not where it should be"],["shiny","bright because it reflects light"],["detective","a person who looks for answers"]],q:"Where does Mia find the key?",opts:["Under the chair","In her bag","On the table"],answer:0},
@@ -104,7 +324,10 @@ let activeLevel="All",currentStory=null;
 function renderFilters(){const levels=["All","A1","A2","B1","B2","C1"];document.getElementById("filters").innerHTML=levels.map(l=>`<button class="filter ${activeLevel===l?"active":""}" onclick="setLevel('${l}')">${l==="All"?"All levels":l}</button>`).join("")}
 function setLevel(l){activeLevel=l;renderFilters();renderStories()}
 function renderStories(){const q=document.getElementById("search").value.toLowerCase();const list=stories.filter(s=>(activeLevel==="All"||s.level===activeLevel)&&(s.title.toLowerCase().includes(q)||s.desc.toLowerCase().includes(q)));document.getElementById("cards").innerHTML=list.length?list.map((s)=>`<article class="story"><div class="story-top"><span class="level">${s.level}</span>${s.free?'<span class="level" style="background:#e5f7ef;color:#18734e">FREE</span>':'<span class="lock">✦ PREMIUM</span>'}</div><h3>${s.title}</h3><p>${s.desc}</p><div class="meta"><span>◷ ${s.time} read</span><button class="read" onclick="openStory('${s.title.replace(/'/g,"\\'")}')">${s.free?"Read story":"Preview story"} →</button></div></article>`).join(""):'<div class="empty">No stories found. Try another level or search term.</div>'}
-function openStory(title){const s=stories.find(x=>x.title===title);if(!s)return;if(!s.free){showPremium();return}currentStory=s;document.getElementById("readerLevel").textContent=s.level;document.getElementById("readerTitle").textContent=s.title;document.getElementById("readerMeta").textContent=s.level+" · "+s.time+" read";document.getElementById("readerText").textContent=s.text;document.getElementById("vocab").innerHTML=s.words.map(w=>`<li><b>${w[0]}</b> — ${w[1]}</li>`).join("");document.getElementById("question").innerHTML=`<p>${s.q}</p>`+s.opts.map((o,i)=>`<label style="display:block;margin:8px 0"><input type="radio" name="answer" value="${i}"> ${o}</label>`).join("");document.getElementById("feedback").textContent="";document.getElementById("modal").classList.add("show")}
+function openStory(title){const s=stories.find(x=>x.title===title);if(!s)return;if(!s.free){showPremium();return}currentStory=s;document.getElementById("readerLevel").textContent=s.level;document.getElementById("readerTitle").textContent=s.title;document.getElementById("readerMeta").textContent=s.level+" · "+s.time+" read";document.getElementById("readerText").innerHTML =
+  renderClickableText(s.text);
+
+closeWordPanel();document.getElementById("vocab").innerHTML=s.words.map(w=>`<li><b>${w[0]}</b> — ${w[1]}</li>`).join("");document.getElementById("question").innerHTML=`<p>${s.q}</p>`+s.opts.map((o,i)=>`<label style="display:block;margin:8px 0"><input type="radio" name="answer" value="${i}"> ${o}</label>`).join("");document.getElementById("feedback").textContent="";document.getElementById("modal").classList.add("show")}
 function checkAnswer(){const chosen=document.querySelector('input[name="answer"]:checked');const f=document.getElementById("feedback");if(!chosen){f.textContent="Choose an answer first.";return}f.textContent=Number(chosen.value)===currentStory.answer?"Correct! Well done.":"Not quite. Read the story again and try once more."}
 function closeModal(){document.getElementById("modal").classList.remove("show")}
 function scrollToLibrary(){document.getElementById("library").scrollIntoView({behavior:"smooth"})}
